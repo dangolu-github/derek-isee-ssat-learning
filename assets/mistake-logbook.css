@@ -120,6 +120,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .logbook-section.show-answers .past-answer-choice.is-correct-answer { border-color: var(--green); color: var(--green); background: var(--green-soft); }
 .logbook-section.show-answers .correct-answer-label { display: block; }
 .logbook-section:not(.show-mistakes) .mistake-card-status { display: none; }
+.paper-reference { margin: 0 0 12px; padding: 10px 12px; border-left: 4px solid var(--navy); background: var(--navy-soft); color: var(--ink); font-size: 14px; font-weight: 700; }
 .question-unavailable { margin: 14px 0 0; padding: 14px; color: var(--red); background: var(--red-soft); font-size: 13px; }
 .pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 20px; }
 .pager span { color: var(--muted); font-size: 12px; }

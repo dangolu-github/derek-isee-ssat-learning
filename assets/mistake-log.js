@@ -299,6 +299,16 @@
       return Promise.resolve(card);
     }
 
+    // A question kept only on Derek's own paper: its page, then the usual answer rows (switches still apply).
+    if (item.supplement && item.supplement.paperPage && !item.supplement.stem) {
+      var where = document.createElement('p');
+      where.className = 'paper-reference';
+      where.textContent = 'Find this question on page ' + item.supplement.paperPage + ' of your ' + item.source + ' paper.';
+      var letters = /E/.test(item.correctAnswer + item.selectedAnswer) ? ['A', 'B', 'C', 'D', 'E'] : ['A', 'B', 'C', 'D'];
+      card.append(where, buildPastAnswerChoices(item, letters));
+      return Promise.resolve(card);
+    }
+
     return loadSourceQuestion(item).then(function (source) {
       card.appendChild(source.content);
       (source.questionPane || card).appendChild(buildPastAnswerChoices(item, source.choices));
