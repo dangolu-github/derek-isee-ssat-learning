@@ -1,0 +1,64 @@
+/* Numbered passages (booklet style) and reading pages with the passage on the left, questions on the right.
+   Numbers come from data-n through ::before, so they are never selected or copied (numbered.js). */
+.np-box { margin: 0 0 10px; padding: 16px 18px 12px; border: 1px solid #d8d3c8; border-radius: 10px; background: #fff; color: #252622; }
+.np-box h4 { margin: 0 0 10px; font-size: 17px; line-height: 1.3; }
+.np-title { margin: 0 0 8px; padding-left: 3.2em; font: italic 600 var(--np-fs, 17px)/1.5 Georgia, "Times New Roman", serif; }
+.np-para { margin: 0; font: var(--np-fs, 17px)/1.65 Georgia, "Times New Roman", serif; }
+.np-ln { display: block; position: relative; padding-left: 3.2em; text-indent: -.6em; overflow-wrap: anywhere; }
+.np-para > .np-ln:first-child { text-indent: .9em; }
+.np-ln::before { content: attr(data-n); position: absolute; left: 0; top: 0; width: 2em; text-indent: 0; text-align: right; color: #6f7f7a; font-style: italic; font-size: .8em; line-height: 2.0625; user-select: none; -webkit-user-select: none; }
+.np-measure .np-ln { white-space: nowrap; overflow-wrap: normal; }
+.practice-section-lead { margin: 8px 4px 0; color: #4c5049; font-size: .98rem; line-height: 1.6; }
+
+/* Reading homework: every passage open in the left pane, questions and hand-in in the right pane; the page itself
+   does not scroll and each pane scrolls on its own. Below 768 px the passages take the top 45%. Paper: one column,
+   each passage before its questions (--o). */
+@media screen {
+  body[data-split="true"] { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; margin: 0; }
+  body[data-split="true"] > .portal-bar { flex: none; position: static; }
+  body[data-split="true"] > .split-read { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .split-texts, .split-qs { min-height: 0; min-width: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .split-texts { padding: 0 22px 28px; border-right: 1px solid #d8d3c8; background: #fbfaf6; }
+  .split-qs { padding: 0 0 28px; }
+  .split-qs > .page { padding-top: 18px; }
+  .split-texts:focus-visible, .split-qs:focus-visible { outline: 3px solid #c9a24a; outline-offset: -3px; }
+  .split-head { position: sticky; top: 0; z-index: 2; margin: 0 -22px 10px; padding: 12px 22px 10px; background: #fbfaf6; border-bottom: 1px solid #d8d3c8; font-size: 17px; line-height: 1.3; }
+  .split-text + .split-text { margin-top: 28px; }
+}
+@media screen and (max-width: 1099px) {
+  .split-texts { padding-left: 12px; padding-right: 12px; }
+  .split-head { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+  .split-texts .np-box { padding: 12px 8px 10px 4px; }
+}
+@media screen and (max-width: 767px) {
+  body[data-split="true"] > .split-read { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 45fr) minmax(0, 55fr); }
+  .split-texts { border-right: 0; border-bottom: 2px solid #d8d3c8; }
+  .split-head { padding-top: 9px; padding-bottom: 8px; font-size: 16px; }
+}
+@media screen and (max-width: 600px) {
+  .split-texts { padding-left: 6px; padding-right: 6px; }
+  .split-head { margin-left: -6px; margin-right: -6px; padding-left: 6px; padding-right: 6px; }
+  .split-texts .np-box, .np-box { padding: 12px 6px 10px 2px; }
+  .np-ln, .np-title { padding-left: 2.7em; }
+}
+@media print {
+  body[data-split="true"] { height: auto; overflow: visible; display: block; }
+  .split-read { display: flex; flex-direction: column; }
+  .split-texts, .split-qs { display: contents; }
+  .split-text { order: var(--o, 0); }
+  .split-qs > * { order: 9999; }
+  .split-head { font-size: 13pt; margin: 4mm 0 2mm; }
+  .np-box { padding: 3mm 3mm 1mm; background: #fff !important; }
+  .np-ln { break-inside: avoid; }
+  .np-para { font: 10pt/1.55 "Times New Roman", Times, serif; margin: 0; }
+  .np-ln::before { line-height: 1.9375; }
+}
+
+/* Mistake Logbook: a question with a numbered passage shows the passage beside the question on a wide card. */
+.logbook-split { display: grid; gap: 14px 22px; }
+.logbook-split .logbook-passage-pane { min-width: 0; }
+.logbook-split .logbook-question-pane { min-width: 0; }
+@media screen and (min-width: 900px) {
+  .logbook-split { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+  .logbook-split .logbook-passage-pane { max-height: min(78vh, 760px); overflow-y: auto; overscroll-behavior: contain; }
+}

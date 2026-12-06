@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" class="access-pending">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Questions to Review · Derek</title>
+  <link rel="stylesheet" href="../assets/review-uploads.css?v=20261128">
+  <link rel="stylesheet" href="../assets/gate.css?v=20261128">
+  <script src="../assets/config.js"></script>
+  <script src="../assets/gate.js?v=20261128" defer></script>
+</head>
+<body>
+  <nav class="review-bar"><a href="../">← Derek · Course home</a></nav>
+
+  <main class="review-page" tabindex="-1">
+    <header class="review-hero">
+      <h1>Questions to Review</h1>
+      <p>Send the questions you want to go over in class. Keep the questions from one test or practice set together.</p>
+    </header>
+    <p class="review-test-note" id="test-note" hidden>Teacher test · files sent from this page are test files.</p>
+
+    <form class="review-composer" id="composer" novalidate>
+      <h2 id="composer-title">New set</h2>
+      <p class="composer-target" id="composer-target" hidden><span id="composer-target-name"></span> <button class="link-button" id="new-set-instead" type="button">Start a new set instead</button></p>
+
+      <label class="field" id="title-field" for="set-title">Name of this set
+        <input id="set-title" name="title" type="text" maxlength="120" autocomplete="off" placeholder="Practice Test 7 · Module 2">
+      </label>
+
+      <div class="drop-zone" id="drop-zone">
+        <p><strong>Drop files here</strong>, paste a screenshot, or</p>
+        <button class="secondary-button" id="choose-files" type="button">Choose files</button>
+        <input id="file-input" type="file" multiple hidden accept="image/*,.heic,.heif,application/pdf,.pdf,.doc,.docx,.txt">
+        <p class="drop-hint">Screenshots, photos, PDF or Word files</p>
+      </div>
+
+      <ol class="file-list" id="file-list" aria-label="Files in this set"></ol>
+
+      <label class="field" id="note-field" for="set-note">Note for this set (optional)
+        <textarea id="set-note" name="note" rows="2" maxlength="1000"></textarea>
+      </label>
+
+      <div class="send-row">
+        <button class="primary-button" id="send-set" type="submit" disabled>Send this set</button>
+        <p class="send-status" id="send-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section class="sent-section" aria-labelledby="sent-title">
+      <h2 id="sent-title">Sent</h2>
+      <p class="sent-status" id="sent-status" role="status" aria-live="polite">Loading…</p>
+      <div id="sent-list"></div>
+    </section>
+  </main>
+
+  <script src="../assets/review-uploads.js?v=20261128" defer></script>
+</body>
+</html>
