@@ -4,3 +4,5 @@
 h3{overflow-wrap:anywhere}.word-group>summary small{flex:none}.word-group{min-width:0}
 .word-entry>summary{cursor:pointer;font-size:20px;font-weight:700;padding:6px 0;overflow-wrap:break-word}.word-entry>summary small{font-weight:400;font-size:14px;color:var(--muted)}.word-row:has(.word-entry){padding:6px 0}.is-known .word-entry>summary{color:var(--muted)}.word-row .word-entry .example{font-style:normal}.word-entry .example strong{color:var(--ink)}
 @media print{.word-row:has(.word-entry){padding:6px 0}.word-entry>summary{font-size:13pt}}
+.global-actions button small,.group-actions button small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--muted);text-align:left}.global-actions button,.group-actions button{text-align:left}button.primary{border-color:var(--accent);color:var(--accent);font-weight:700}.shanbay-note{color:var(--muted);font-size:15px;margin:4px 0 0}.word-msg{margin:6px 0 0;font-size:14px;color:var(--accent);min-height:0}.word-msg:empty{display:none}
+@media print{.word-msg,.shanbay-note{display:none!important}}
