@@ -1,0 +1,31 @@
+/* A checked set from Questions to Review (checked-set.js). The two-pane reading layout comes from numbered.css. */
+.checked-meta { margin: 6px 0 0; color: var(--muted, #6d7069); font-weight: 600; }
+.cq-list { margin: 8px 0 40px; }
+.cq-section + .cq-section { margin-top: 30px; }
+.cq-section-title { margin: 0 0 12px; font-size: 19px; line-height: 1.3; }
+.cq { margin: 0 0 14px; padding: 14px 16px 10px; border: 1px solid var(--line, #dcd8ce); border-radius: 12px; background: var(--surface, #fffefa); }
+.cq-stem { margin: 0 0 8px; line-height: 1.55; overflow-wrap: anywhere; }
+.cq-n { font-weight: 800; margin-right: 4px; }
+.cq-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cq-opt { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; align-items: baseline; gap: 4px; padding: 5px 8px; border-radius: 8px; border: 1px solid transparent; }
+.cq-letter { font-weight: 700; color: #4c5049; }
+.cq-text { overflow-wrap: anywhere; }
+.cq-mark { font-weight: 800; font-size: 1.1em; padding-left: 8px; }
+.cq-opt.is-key { background: var(--green-soft, #e6f0e9); border-color: #b9d3c3; }
+.cq-opt.is-key .cq-mark { color: var(--green, #3d6855); }
+.cq-opt.is-wrong { background: var(--red-soft, #f9e7e3); border-color: #e7beb5; }
+.cq-opt.is-wrong .cq-mark { color: var(--red, #9c352a); }
+.cq-note { margin: 6px 0 0; color: var(--muted, #6d7069); font-size: 14px; }
+.split-qs .page.checked-page { max-width: 760px; margin: 0 auto; padding: 18px 20px 0; }
+.split-qs .review-hero { margin-bottom: 12px; }
+.split-qs .review-hero h1 { font-size: clamp(24px, 3.4vw, 32px); margin: 0; }
+@media screen and (max-width: 600px) {
+  .cq { padding: 12px 10px 8px; }
+  .cq-opt { padding: 4px 6px; }
+  .split-qs .page.checked-page { padding: 12px 10px 0; }
+}
+@media print {
+  .review-bar { display: none; }
+  .cq { break-inside: avoid; border-color: #bbb; }
+  .cq-opt.is-key, .cq-opt.is-wrong { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

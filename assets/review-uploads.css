@@ -101,6 +101,10 @@ button:focus-visible, .sent-set > summary:focus-visible { outline: 3px solid var
 .sent-set-meta { color: var(--muted); font-size: 14px; }
 .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--navy-soft); color: var(--navy); white-space: nowrap; }
 .chip.is-explained { background: var(--green-soft); color: var(--green); }
+.chip.is-checked { background: var(--accent-soft); color: var(--accent); }
+.sent-checked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; }
+.sent-checked-link { display: inline-block; text-decoration: none; }
+.sent-checked-note { color: var(--muted); font-size: 14px; }
 .sent-body { padding: 0 16px 16px; }
 .sent-note { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .sent-files { margin: 0 0 12px; padding-left: 22px; }

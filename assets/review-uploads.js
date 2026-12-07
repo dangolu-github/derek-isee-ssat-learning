@@ -1,8 +1,9 @@
 (function () {
   'use strict';
 
-  // Questions to Review: the learner sends the questions she wants explained, one set (one test or practice set) at a
-  // time. A set is created first, then each file is sent on its own and confirmed before the next one goes.
+  // Questions to Review: the learner sends the questions he has done, one set (one test or practice set) at a time.
+  // A set is created first, then each file is sent on its own and confirmed before the next one goes. Once a set is
+  // checked, its card shows the score and links to the checked set (checked-set.js).
   var portal = window.DEREK_PORTAL_CONFIG || {};
   var endpoint = portal.submissionEndpoint || '';
   var access = window.DerekPortalAccess || null;
@@ -397,9 +398,33 @@
       var chip = document.createElement('span');
       chip.className = 'chip' + (set.state === 'explained' ? ' is-explained' : '');
       chip.textContent = set.state === 'explained' ? 'Gone over in class' : 'Sent';
-      summary.append(title, meta, chip);
+      summary.append(title, meta);
+      // A checked set shows its score and opens on its checked page.
+      if (set.check) {
+        var score = document.createElement('span');
+        score.className = 'chip is-checked';
+        score.textContent = 'Checked · ' + set.check.score + ' / ' + set.check.total;
+        summary.appendChild(score);
+      }
+      if (!set.check || set.state === 'explained') summary.appendChild(chip);
       var body = document.createElement('div');
       body.className = 'sent-body';
+      if (set.check) {
+        var checkedRow = document.createElement('p');
+        checkedRow.className = 'sent-checked';
+        var link = document.createElement('a');
+        link.className = 'primary-button sent-checked-link';
+        link.href = 'checked/?set=' + encodeURIComponent(set.id) + (testToken ? '&test=1' : '');
+        link.textContent = 'See your checked set';
+        checkedRow.appendChild(link);
+        if (set.check.held) {
+          var later = document.createElement('span');
+          later.className = 'sent-checked-note';
+          later.textContent = set.check.held === 1 ? 'One question is not checked yet.' : set.check.held + ' questions are not checked yet.';
+          checkedRow.appendChild(later);
+        }
+        body.appendChild(checkedRow);
+      }
       if (set.note) {
         var note = document.createElement('p');
         note.className = 'sent-note';
