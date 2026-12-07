@@ -41,8 +41,14 @@
     currentPractice: null,
     sourceCache: {},
     initialFilters: readInitialFilters(),
-    round: readInitialRound()
+    round: readInitialRound(),
+    // Quick Verbal / Reading switch (2026-12-07); ?part=verbal or ?part=reading opens on one part.
+    part: (function () {
+      var value = new URLSearchParams(window.location.search).get('part');
+      return value === 'verbal' || value === 'reading' ? value : '';
+    })()
   };
+  var PART_PATTERN = { verbal: /Verbal/i, reading: /Reading/i };
 
   var elements = {};
   onReady(function () {
@@ -74,25 +80,43 @@
       'practice-section', 'practice-kicker', 'practice-title', 'practice-intro',
       'practice-status', 'practice-form', 'practice-questions',
       'practice-progress', 'submit-practice', 'practice-result', 'close-practice',
-      'print-button'
+      'print-button', 'part-filter'
     ].forEach(function (id) {
       elements[id] = document.getElementById(id);
     });
     selectRound(state.round, false);
+    showPart();
   }
 
   function bindEvents() {
     ['filter-source', 'filter-domain', 'filter-skill', 'filter-theme', 'filter-status'].forEach(function (id) {
       elements[id].addEventListener('change', function () {
+        // A section chosen in the full filter that belongs to the other part turns the quick switch back to All.
+        if (id === 'filter-domain' && state.part && elements[id].value && !PART_PATTERN[state.part].test(elements[id].value)) {
+          state.part = '';
+          showPart();
+        }
         state.page = 1;
         loadLogbook();
       });
+    });
+    elements['part-filter'].addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-part]');
+      if (!button || button.dataset.part === state.part) return;
+      state.part = button.dataset.part;
+      var domain = elements['filter-domain'];
+      if (state.part && domain.value && !PART_PATTERN[state.part].test(domain.value)) domain.value = '';
+      showPart();
+      state.page = 1;
+      loadLogbook();
     });
     elements['clear-filters'].addEventListener('click', function () {
       ['filter-source', 'filter-domain', 'filter-skill', 'filter-theme'].forEach(function (id) {
         elements[id].value = '';
       });
       elements['filter-status'].value = '';
+      state.part = '';
+      showPart();
       state.page = 1;
       loadLogbook();
     });
@@ -134,6 +158,7 @@
       renderSummary(data.summary || {});
       renderRoundSummary(data.roundSummary || {});
       renderFilterOptions(data.filterOptions || {});
+      renderPartCounts((data.filterOptions || {}).part || [], (data.summary || {}).total);
       if (applyInitialFilters()) {
         state.page = 1;
         loadLogbook();
@@ -163,6 +188,23 @@
     renderSelectOptions(elements['filter-domain'], options.domain || [], 'All sections');
     renderSelectOptions(elements['filter-skill'], options.skill || [], 'All question types');
     renderSelectOptions(elements['filter-theme'], options.theme || [], 'All topics and themes', naturalOptionCompare);
+  }
+
+  function showPart() {
+    Array.prototype.forEach.call(elements['part-filter'].querySelectorAll('button[data-part]'), function (button) {
+      var active = button.dataset.part === state.part;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function renderPartCounts(parts, total) {
+    var counts = { '': number(total) };
+    parts.forEach(function (part) { counts[part.value] = number(part.count); });
+    Array.prototype.forEach.call(elements['part-filter'].querySelectorAll('[data-part-count]'), function (node) {
+      var key = node.getAttribute('data-part-count');
+      node.textContent = key in counts ? counts[key] : '0';
+    });
   }
 
   function renderSelectOptions(select, options, allLabel, compare) {
@@ -833,6 +875,7 @@
   function currentFilters() {
     return {
       round: state.round,
+      part: state.part,
       source: elements['filter-source'].value,
       domain: elements['filter-domain'].value,
       skill: elements['filter-skill'].value,

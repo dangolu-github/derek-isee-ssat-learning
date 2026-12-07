@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>Mistake Logbook · Derek</title>
-  <link rel="stylesheet" href="../assets/mistake-logbook.css?v=20261206">
+  <link rel="stylesheet" href="../assets/mistake-logbook.css?v=20261207">
   <link rel="stylesheet" href="../assets/numbered.css?v=20261206">
   <link rel="stylesheet" href="../assets/gate.css?v=20261206">
   <script src="../assets/config.js"></script>
@@ -48,6 +48,13 @@
       <article><span>Recovered once</span><strong id="summary-recovered">—</strong></article>
       <article><span>Question details needed</span><strong id="summary-awaiting">—</strong></article>
     </section>
+
+    <div class="part-switcher" id="part-filter" role="group" aria-label="Show Verbal or Reading questions">
+      <span class="part-label">Show</span>
+      <button class="is-active" type="button" data-part="" aria-pressed="true">All <b data-part-count="">—</b></button>
+      <button type="button" data-part="verbal" aria-pressed="false">Verbal <b data-part-count="verbal">—</b></button>
+      <button type="button" data-part="reading" aria-pressed="false">Reading <b data-part-count="reading">—</b></button>
+    </div>
 
     <section class="filter-panel" aria-labelledby="filter-title">
       <div class="section-heading">
@@ -112,6 +119,6 @@
   </main>
 
   <script src="../assets/numbered.js?v=20261206" defer></script>
-  <script src="../assets/mistake-log.js?v=20261206" defer></script>
+  <script src="../assets/mistake-log.js?v=20261207" defer></script>
 </body>
 </html>

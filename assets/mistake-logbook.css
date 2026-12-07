@@ -175,8 +175,20 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   .submit-panel { display: grid; bottom: 6px; }
   .primary-button, .secondary-button { width: 100%; }
 }
+/* Quick Verbal / Reading switch (2026-12-07) */
+.part-switcher { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 30px; }
+.part-label { margin-right: 4px; color: var(--muted); font-size: 11px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+.part-switcher button { display: inline-flex; align-items: baseline; gap: 7px; min-height: 44px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface); font-weight: 750; }
+.part-switcher button b { color: var(--muted); font-weight: 600; font-size: .86em; }
+.part-switcher button.is-active { border-color: var(--ink); color: var(--surface); background: var(--ink); }
+.part-switcher button.is-active b { color: inherit; opacity: .78; }
+@media (max-width: 620px) {
+  .part-switcher { gap: 6px; }
+  .part-label { flex-basis: 100%; }
+  .part-switcher button { flex: 1 1 0; justify-content: center; padding: 10px 8px; }
+}
 @media print {
-  .logbook-bar, .filter-panel, .pager, .practice-actions, #close-practice, .submit-panel { display: none !important; }
+  .logbook-bar, .filter-panel, .part-switcher, .pager, .practice-actions, #close-practice, .submit-panel { display: none !important; }
   body { background: white; }
   .logbook-page { width: 100%; padding: 0; }
   .practice-question, .mistake-card { break-inside: avoid; }
