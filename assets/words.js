@@ -1,7 +1,11 @@
 (() => {
   'use strict';
-  const data=window.DEREK_WORDS || {themes:[],words:[]};
-  const state={known:new Set(),query:'',unchecked:false,open:new Set(),openWords:new Set(),busy:new Set(),ready:false};
+  const all=window.DEREK_WORDS || {themes:[],words:[]};
+  // A Skill Set word page (2026-12-10) sets DEREK_WORD_PAGE: that set's word groups in order, taken from the shared list,
+  // so a Known tick there is the same tick as on the Words page. It is for preview, so groups and meanings start open.
+  const page=window.DEREK_WORD_PAGE||null,byId=new Map(all.words.map(w=>[w.id,w]));
+  const data=page?{entryToggle:all.entryToggle,themes:page.groups.map((g,i)=>({id:'group-'+(i+1),title:g.title})),words:page.groups.flatMap((g,i)=>g.ids.filter(id=>byId.has(id)).map(id=>Object.assign({},byId.get(id),{theme:'group-'+(i+1)})))}:all;
+  const state={known:new Set(),query:'',unchecked:false,open:new Set(page?data.themes.map(t=>t.id):[]),openWords:new Set(page?data.words.map(w=>w.id):[]),busy:new Set(),ready:false};
   let printSnapshot=null;
   const list=document.getElementById('word-groups'),status=document.getElementById('words-status');
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -24,7 +28,7 @@
   function exportNote(theme,n,verb){const all=groupWords(theme),known=all.filter(w=>state.known.has(w.id)).length,phrases=all.filter(w=>!state.known.has(w.id)&&isPhrase(w)).length;const skipped=[known?'已掌握的 '+known+' 个':'',phrases?'词组 '+phrases+' 个（扇贝不能加词组）':''].filter(Boolean).join('、');return verb+' '+n+' 个单词'+(skipped?'，跳过'+skipped:'')+(verb==='已复制'?'，可以粘贴到扇贝。':'。');}
   function say(text,theme){const box=theme?list.querySelector('[data-msg="'+CSS.escape(theme)+'"]'):null;(box||status).textContent=text;}
   async function copy(theme){const words=exportWords(theme);if(!words.length){say('没有要复制的单词（都已掌握）。',theme);return;}const text=words.join('\n');try{await navigator.clipboard.writeText(text);say(exportNote(theme,words.length,'已复制'),theme);}catch{const box=document.getElementById('copy-fallback');box.value=text;box.hidden=false;box.focus();box.select();say('这里不能直接复制：请复制页面上方框里的单词，或用 Download .txt。',theme);}}
-  function download(theme){const words=exportWords(theme);if(!words.length){say('没有要下载的单词（都已掌握）。',theme);return;}const url=URL.createObjectURL(new Blob([words.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Derek-words'+(theme?'-'+theme.replace(/[^a-z0-9-]+/gi,'-'):'')+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);say(exportNote(theme,words.length,'已下载'),theme);}
+  function download(theme){const words=exportWords(theme);if(!words.length){say('没有要下载的单词（都已掌握）。',theme);return;}const url=URL.createObjectURL(new Blob([words.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Derek-words'+(page&&page.slug?'-'+page.slug:'')+(theme?'-'+theme.replace(/[^a-z0-9-]+/gi,'-'):'')+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);say(exportNote(theme,words.length,'已下载'),theme);}
   async function toggle(id,known){if(!state.ready||state.busy.has(id))return;const previous=state.known.has(id);known?state.known.add(id):state.known.delete(id);state.busy.add(id);render();say('Saving…');try{const access=window.DerekPortalAccess;await access.ensureFreshAccess();const endpoint=(window.DEREK_PORTAL_CONFIG||{}).submissionEndpoint;if(!endpoint)throw Error('Unavailable');const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'saveVocabularyState',accessToken:access.getToken(),wordId:id,known,eventId:crypto.randomUUID()})});const result=await response.json();if(!response.ok||!result.ok||result.wordId!==id||result.known!==known)throw Error('Not saved');say('Saved');}catch{previous?state.known.add(id):state.known.delete(id);say('We could not confirm that choice. Please try again.');}finally{state.busy.delete(id);render();}}
   document.getElementById('word-search').addEventListener('input',e=>{state.query=e.target.value.trim().toLowerCase();render();});
   document.getElementById('only-unchecked').addEventListener('change',e=>{state.unchecked=e.target.checked;render();});
