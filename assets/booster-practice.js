@@ -382,6 +382,47 @@
     document.getElementById('portal-save-pdf').addEventListener('click', function () { window.print(); });
   }
 
+  // Word choices follow the width of their own question pane (2026-12-11).
+  // The four-across row stays while every choice fits its box; otherwise two across, otherwise one per line.
+  // Measured again when the pane, the window or the browser zoom changes, and when a hidden part is opened.
+  // Rules: assets/booster-practice.css (data-cols). Print keeps four across: the attribute is removed before printing.
+  var fittedChoiceLists = [];
+  function choicesOverflow(list) {
+    return Array.from(list.querySelectorAll('.choice-body')).some(function (body) {
+      return body.scrollWidth > body.clientWidth + 1;
+    });
+  }
+  function fitChoiceList(list) {
+    if (!list.isConnected || !list.offsetWidth) return;
+    list.removeAttribute('data-cols');
+    if (!choicesOverflow(list)) return;
+    list.setAttribute('data-cols', '2');
+    if (!choicesOverflow(list)) return;
+    list.setAttribute('data-cols', '1');
+  }
+  function refitChoiceLists() { fittedChoiceLists.forEach(fitChoiceList); }
+  var choiceListObserver = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var width = Math.round(entry.contentRect.width);
+      if (entry.target.fittedWidth === width) return;
+      entry.target.fittedWidth = width;
+      fitChoiceList(entry.target);
+    });
+  }) : null;
+  function watchChoiceList(list) {
+    if (!fittedChoiceLists.length) {
+      if (!choiceListObserver) window.addEventListener('resize', refitChoiceLists);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refitChoiceLists);
+      window.addEventListener('beforeprint', function () {
+        fittedChoiceLists.forEach(function (item) { item.removeAttribute('data-cols'); });
+      });
+      window.addEventListener('afterprint', refitChoiceLists);
+      if (!choiceListObserver) setTimeout(refitChoiceLists, 0);
+    }
+    fittedChoiceLists.push(list);
+    if (choiceListObserver) choiceListObserver.observe(list);
+  }
+
   function enhanceQuestions() {
     questions.forEach(function (question, index) {
       var questionNumber = index + 1;
@@ -416,6 +457,7 @@
           return /\s/.test(text) && /[.!?][”’"']?$/.test(text);
         });
         choiceList.classList.add(!longestChoice ? 'choices-letters' : longestChoice <= 20 && !sentence ? 'choices-words' : 'choices-stacked');
+        if (!targetPractice && choiceList.classList.contains('choices-words')) watchChoiceList(choiceList);
       }
 
       var work = question.querySelector('.work');

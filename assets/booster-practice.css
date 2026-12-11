@@ -203,6 +203,22 @@ body.portal-ready .options.choices-words .answer-label { grid-column: 1 / -1; ju
   body.portal-ready .options.choices-words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Word choices follow the width of their own question pane (2026-12-11).
+   assets/booster-practice.js keeps the four-across row when every choice fits its box, otherwise sets data-cols
+   to 2 or 1, and measures again when the pane, the window or the browser zoom changes. Words never break inside
+   and never run over the letter or the next box. Before printing the attribute is removed, so print keeps the
+   rule above. Plain rules (not inside @media) so a page copied for class annotation keeps the drawn layout. */
+body.portal-ready .booster-inline-card .choices.choices-words[data-cols="2"],
+body.portal-ready .options.choices-words[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+body.portal-ready .booster-inline-card .choices.choices-words[data-cols="1"],
+body.portal-ready .options.choices-words[data-cols="1"] { grid-template-columns: minmax(0, 1fr) !important; }
+body.portal-ready .choices.choices-words .choice-body,
+body.portal-ready .options.choices-words .choice-body { max-width: 100%; }
+body.portal-ready .choices.choices-words .choice-body,
+body.portal-ready .choices.choices-words .choice-text,
+body.portal-ready .options.choices-words .choice-body,
+body.portal-ready .options.choices-words .choice-text { overflow-wrap: normal; word-break: normal; hyphens: none; }
+
 /* Poems: one line of the source per line (assets/print-lines.js fits them to the page when printing). */
 [data-print-lines] > span { display: block; }
 /* responsive-retrofit:core-20261104 */
